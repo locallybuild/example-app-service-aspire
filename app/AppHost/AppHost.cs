@@ -30,14 +30,14 @@ var submissions = storage.AddQueue("submissions");
 
 // App Service has no internal-only apps, so the api is published with a public
 // endpoint too. The web app reaches it there, by service discovery.
-var api = builder.AddProject<Projects.Api>("api")
+var api = builder.AddDotnetProject("api", "../Api/Api.csproj")
     .WithExternalHttpEndpoints()
     .WithHttpHealthCheck("/health")
     .WithReference(cache).WaitFor(cache)
     .WithReference(entries).WaitFor(entries)
     .WithReference(submissions).WaitFor(submissions);
 
-builder.AddProject<Projects.Web>("web")
+builder.AddDotnetProject("web", "../Web/Web.csproj")
     .WithExternalHttpEndpoints()
     .WithHttpHealthCheck("/health")
     .WithReference(api).WaitFor(api);
